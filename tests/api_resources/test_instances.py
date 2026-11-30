@@ -204,6 +204,10 @@ class TestInstances:
                 "timeout": "2s",
                 "type": "none",
             },
+            network={
+                "bandwidth_download": "1Gbps",
+                "bandwidth_upload": "1Gbps",
+            },
             restart_policy={
                 "backoff": "5s",
                 "max_attempts": 10,
@@ -1030,6 +1034,10 @@ class TestAsyncInstances:
                 "tcp": {"port": 5432},
                 "timeout": "2s",
                 "type": "none",
+            },
+            network={
+                "bandwidth_download": "1Gbps",
+                "bandwidth_upload": "1Gbps",
             },
             restart_policy={
                 "backoff": "5s",

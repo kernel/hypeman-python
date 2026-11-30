@@ -294,6 +294,7 @@ class InstancesResource(SyncAPIResource):
         env: Dict[str, str] | Omit = omit,
         expires_at: Union[str, datetime] | Omit = omit,
         health_check: HealthCheckParam | Omit = omit,
+        network: instance_update_params.Network | Omit = omit,
         restart_policy: RestartPolicyParam | Omit = omit,
         ttl: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -322,6 +323,12 @@ class InstancesResource(SyncAPIResource):
           health_check: Workload health check policy. Health is reported separately from instance
               lifecycle state.
 
+          network: Network bandwidth limits to update. Omitted fields keep their current value, and
+              values must be greater than zero. Running, initializing and paused instances are
+              reshaped immediately; stopped and standby instances apply the new limits on
+              their next start or restore. Other states return 409, as does an increase the
+              host's network capacity can't admit.
+
           restart_policy: Whole-instance restart supervision policy.
 
           ttl: Relative lifetime from when this update is committed, in Go duration format. Use
@@ -345,6 +352,7 @@ class InstancesResource(SyncAPIResource):
                     "env": env,
                     "expires_at": expires_at,
                     "health_check": health_check,
+                    "network": network,
                     "restart_policy": restart_policy,
                     "ttl": ttl,
                 },
@@ -1127,6 +1135,7 @@ class AsyncInstancesResource(AsyncAPIResource):
         env: Dict[str, str] | Omit = omit,
         expires_at: Union[str, datetime] | Omit = omit,
         health_check: HealthCheckParam | Omit = omit,
+        network: instance_update_params.Network | Omit = omit,
         restart_policy: RestartPolicyParam | Omit = omit,
         ttl: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1155,6 +1164,12 @@ class AsyncInstancesResource(AsyncAPIResource):
           health_check: Workload health check policy. Health is reported separately from instance
               lifecycle state.
 
+          network: Network bandwidth limits to update. Omitted fields keep their current value, and
+              values must be greater than zero. Running, initializing and paused instances are
+              reshaped immediately; stopped and standby instances apply the new limits on
+              their next start or restore. Other states return 409, as does an increase the
+              host's network capacity can't admit.
+
           restart_policy: Whole-instance restart supervision policy.
 
           ttl: Relative lifetime from when this update is committed, in Go duration format. Use
@@ -1178,6 +1193,7 @@ class AsyncInstancesResource(AsyncAPIResource):
                     "env": env,
                     "expires_at": expires_at,
                     "health_check": health_check,
+                    "network": network,
                     "restart_policy": restart_policy,
                     "ttl": ttl,
                 },
