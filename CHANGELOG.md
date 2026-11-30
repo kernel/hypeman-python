@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.29.0](https://github.com/kernel/hypeman-python/compare/v0.28.0...v0.29.0) (2026-11-30)
+## [0.30.0](https://github.com/kernel/hypeman-python/compare/v0.28.0...v0.30.0) (2026-11-30)
 
 
 ### Features
