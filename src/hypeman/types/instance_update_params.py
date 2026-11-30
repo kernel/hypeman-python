@@ -11,7 +11,7 @@ from .health_check_param import HealthCheckParam
 from .restart_policy_param import RestartPolicyParam
 from .auto_standby_policy_param import AutoStandbyPolicyParam
 
-__all__ = ["InstanceUpdateParams"]
+__all__ = ["InstanceUpdateParams", "Network"]
 
 
 class InstanceUpdateParams(TypedDict, total=False):
@@ -40,6 +40,15 @@ class InstanceUpdateParams(TypedDict, total=False):
     Health is reported separately from instance lifecycle state.
     """
 
+    network: Network
+    """Network bandwidth limits to update.
+
+    Omitted fields keep their current value, and values must be greater than zero.
+    Running, initializing and paused instances are reshaped immediately; stopped and
+    standby instances apply the new limits on their next start or restore. Other
+    states return 409, as does an increase the host's network capacity can't admit.
+    """
+
     restart_policy: RestartPolicyParam
     """Whole-instance restart supervision policy."""
 
@@ -48,3 +57,20 @@ class InstanceUpdateParams(TypedDict, total=False):
 
     Use "0s" to disable automatic expiration. Mutually exclusive with expires_at.
     """
+
+
+class Network(TypedDict, total=False):
+    """Network bandwidth limits to update.
+
+    Omitted fields keep their current value,
+    and values must be greater than zero. Running, initializing and paused
+    instances are reshaped immediately; stopped and standby instances apply the
+    new limits on their next start or restore. Other states return 409, as does
+    an increase the host's network capacity can't admit.
+    """
+
+    bandwidth_download: str
+    """Download bandwidth limit (external→VM, e.g., "1Gbps", "125MB/s")."""
+
+    bandwidth_upload: str
+    """Upload bandwidth limit (VM→external, e.g., "1Gbps", "125MB/s")."""
