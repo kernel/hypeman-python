@@ -15,5 +15,5 @@ jobs:
     uses: kernel/security-workflows/.github/workflows/semgrep.yml@main
     with:
       extra-configs: '--config p/python --config p/trailofbits'
-      codebase-description: 'staging repository for the Hypeman Python SDK'
+      codebase-description: 'Hypeman Python SDK (public PyPI package)'
     secrets: inherit
