@@ -14,7 +14,10 @@ class AutoStandbyPolicy(BaseModel):
     """
 
     enabled: Optional[bool] = None
-    """Whether automatic standby is enabled for this instance."""
+    """Whether automatic standby is enabled for this instance.
+
+    A policy created without it is disabled.
+    """
 
     idle_timeout: Optional[str] = None
     """
