@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.31.0](https://github.com/kernel/hypeman-python/compare/v0.30.0...v0.31.0) (2026-12-17)
+
+
+### Features
+
+* Import Firecracker standby instances from trusted peers ([f4aa522](https://github.com/kernel/hypeman-python/commit/f4aa52292b8d2d8d00a9fa902163f1fe22a4551f))
+
+
+### Styles
+
+* normalize semgrep workflow formatting ([2862788](https://github.com/kernel/hypeman-python/commit/28627887d307ca0eb176c15cbc37d16152746f8d))
+
 ## [0.30.0](https://github.com/kernel/hypeman-python/compare/v0.28.0...v0.30.0) (2026-11-30)
 
 
