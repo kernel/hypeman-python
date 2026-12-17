@@ -56,6 +56,9 @@ class AutoStandbyResource(SyncAPIResource):
         instance into standby before `hold_until`, and cancels any queued auto-standby
         attempt.
 
+        A hold lasts the policy's `idle_timeout`, capped by the server's
+        `auto_standby.max_hold` setting (10s by default).
+
         Each hold replaces the instance's previous hold, so `hold_until` always reflects
         the most recent call. Holding again after the policy's `idle_timeout` is
         shortened moves `hold_until` earlier.
@@ -155,6 +158,9 @@ class AsyncAutoStandbyResource(AsyncAPIResource):
         Places a hold that prevents the auto-standby controller from putting the
         instance into standby before `hold_until`, and cancels any queued auto-standby
         attempt.
+
+        A hold lasts the policy's `idle_timeout`, capped by the server's
+        `auto_standby.max_hold` setting (10s by default).
 
         Each hold replaces the instance's previous hold, so `hold_until` always reflects
         the most recent call. Holding again after the policy's `idle_timeout` is
