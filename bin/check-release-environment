@@ -2,12 +2,8 @@
 
 errors=()
 
-if [ -z "${ADMIN_APP_ID}" ]; then
-  errors+=("The ADMIN_APP_ID secret has not been set.")
-fi
-
-if [ -z "${ADMIN_APP_PRIVATE_KEY}" ]; then
-  errors+=("The ADMIN_APP_PRIVATE_KEY secret has not been set.")
+if [ -z "${ADMIN_APP_CLIENT_ID}" ]; then
+  errors+=("The ADMIN_APP_CLIENT_ID variable has not been set.")
 fi
 
 lenErrors=${#errors[@]}
